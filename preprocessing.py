@@ -1,0 +1,18 @@
+
+
+def convert_to_min(duration):
+    if 'min' in duration:
+        return int(duration.split(' ')[0])
+    else:
+        return None
+
+def convert_to_seasons(duration):
+    if 'Season' in duration:
+        return int(duration.split(' ')[0])
+    else:
+        return None
+
+def add_duration(df):
+    df['duration_min'] = df['duration'].apply(convert_to_min)
+    df['duration_s'] = df['duration'].apply(convert_to_seasons)
+    return df
